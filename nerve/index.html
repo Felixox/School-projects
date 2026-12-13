@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven's Kitchen | Professional Catering</title>
+<meta name="description" content="Haven's Kitchen: catering for weddings, corporate events and private dining.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@400;500;700&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+  <span></span><span></span><span></span>
+</button>
+<button class="cartbtn" id="cartBtn" aria-label="Open your order" aria-expanded="false" aria-controls="cart">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+  <span id="cartCount">0</span>
+</button>
+<div class="scrim" id="scrim"></div>
+
+<aside class="cart" id="cart" aria-hidden="true" aria-label="Your order">
+  <h2>Your order</h2>
+  <ul id="cartList" class="cart-list"></ul>
+  <p class="total"><span>Total</span><b id="cartTotal">KES 0</b></p>
+  <form id="orderForm" novalidate>
+    <label>Name<input name="name" required autocomplete="name"><small data-err="name"></small></label>
+    <label>Phone<input name="phone" type="tel" required autocomplete="tel"><small data-err="phone"></small></label>
+    <label>Email (optional)<input name="email" type="email" autocomplete="email"><small data-err="email"></small></label>
+    <label>Delivery location<input name="address" required autocomplete="street-address"><small data-err="address"></small></label>
+    <label>Notes<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+    <small data-err="items"></small>
+    <button class="btn" id="orderBtn" type="submit" disabled>Place order</button>
+    <p class="status" id="orderStatus" role="status"></p>
+  </form>
+</aside>
+
+<div class="deliver" id="deliver" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="confetti" id="confetti"></div>
+  <svg class="scene" viewBox="0 0 800 320" aria-hidden="true">
+    <rect y="250" width="800" height="70" fill="#1a1633"/>
+    <line x1="0" y1="290" x2="800" y2="290" stroke="#2f2a58" stroke-width="4" stroke-dasharray="26 22"/>
+    <g><rect x="590" y="130" width="150" height="120" rx="6" fill="#2a1f5c"/><polygon points="575,135 665,68 755,135" fill="#ff3d81"/>
+      <rect x="647" y="185" width="36" height="65" rx="4" fill="#6ee7ff"/><rect x="610" y="160" width="26" height="26" rx="3" fill="#6ee7ff" opacity=".5"/></g>
+    <g class="rider">
+      <rect x="-14" y="176" width="52" height="48" rx="7" fill="#ff3d81"/><text x="12" y="208" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Syne,sans-serif">H</text>
+      <rect x="22" y="226" width="86" height="14" rx="7" fill="#8a7dff"/><rect x="100" y="188" width="8" height="52" rx="4" fill="#8a7dff" transform="rotate(12 104 214)"/>
+      <rect x="54" y="184" width="32" height="44" rx="12" fill="#6ee7ff"/><circle cx="72" cy="166" r="15" fill="#f1eefb"/><path d="M57 164a15 15 0 0 1 30 0z" fill="#ff3d81"/>
+      <g class="wheel"><circle cx="24" cy="262" r="19" fill="#0d0b1e" stroke="#f1eefb" stroke-width="4"/><line x1="24" y1="248" x2="24" y2="276" stroke="#f1eefb" stroke-width="3"/></g>
+      <g class="wheel"><circle cx="112" cy="262" r="19" fill="#0d0b1e" stroke="#f1eefb" stroke-width="4"/><line x1="112" y1="248" x2="112" y2="276" stroke="#f1eefb" stroke-width="3"/></g>
+    </g>
+    <g class="bag"><rect x="598" y="220" width="30" height="30" rx="5" fill="#ff3d81"/><path d="M606 220v-8h14v8" stroke="#fff" stroke-width="3" fill="none"/></g>
+    <g class="tick"><circle cx="400" cy="110" r="38" fill="#7dffb3"/><path d="M382 110l13 13 25-27" stroke="#0d0b1e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>
+  <h2 id="dTitle"><span class="d1">On its way…</span><span class="d2">Order delivered</span></h2>
+  <p class="dsub" id="dSub"></p>
+  <button class="btn" id="dClose" type="button">Back to menu</button>
+</div>
+
+<aside class="sidebar" id="sidebar" aria-hidden="true">
+  <a class="logo" href="#home" aria-label="Haven's Kitchen home">
+    <svg viewBox="0 0 40 40" fill="none" stroke="#c9a45c" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 26h28M10 26a10 10 0 0 1 20 0M20 12v-3M17 9h6M4 31h32"/></svg>Haven's Kitchen
+  </a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#services">Services</a>
+    <a href="#menu">Menus</a>
+    <a class="btn gold" href="#book">Get a Quote</a>
+  </nav>
+  <p class="side-note">Nairobi · Thika · Nationwide<br>Email: <a href="mailto:Machiavellitm@gmail.com">Machiavellitm@gmail.com</a></p>
+</aside>
+
+<main>
+  <section id="home" class="hero">
+    <h1>Exquisite catering for unforgettable events.</h1>
+    <p>Seasonal menus, polished service and a team that handles every detail, from the first tasting to the last plate cleared. Tell us the date and headcount; we handle the rest.</p>
+    <div class="cta-row"><a class="btn" href="#book">Book your event</a><a class="btn ghost" href="#menu">See the menu</a></div>
+  </section>
+
+  <section id="about" class="panel">
+    <h2>We cook where the party is.</h2>
+    <div class="facts">
+      <div><b>10–5,000</b><span>guests, same standard</span></div>
+      <div><b>48 hrs</b><span>to a confirmed quote</span></div>
+      <div><b>Halal &amp; vegan</b><span>options on every menu</span></div>
+    </div>
+    <p class="assist">Need assistance? Email us: <a href="mailto:Machiavellitm@gmail.com">Machiavellitm@gmail.com</a></p>
+  </section>
+
+  <section id="services" class="panel">
+    <h2>What we provide</h2>
+    <p class="sub">Ways we work, each tailored to your guest count, venue and budget.</p>
+    <div class="svc">
+      <article><span class="ico" aria-hidden="true">🏢</span><h3>Corporate Lunches</h3><p>Punctual drop-off or full buffet setup for meetings, trainings and client events.</p></article>
+      <article><span class="ico" aria-hidden="true">💍</span><h3>Weddings</h3><p>Cocktail hour through late-night bites, with tastings and a dedicated coordinator.</p></article>
+      <article><span class="ico" aria-hidden="true">🎉</span><h3>Private Parties</h3><p>Birthdays, anniversaries and holidays catered at home or at your chosen venue.</p></article>
+      <article><span class="ico" aria-hidden="true">🔥</span><h3>Custom Food Stations</h3><p>Nyama choma, pilau, chapati and dessert stations that keep guests mingling and fed.</p></article>
+      <article><span class="ico" aria-hidden="true">🛵</span><h3>Delivery Orders</h3><p>Order dishes from the menu and we bring them to your door.</p></article>
+    </div>
+    <a class="btn" href="#book">Get a Quote</a>
+  </section>
+
+  <section id="menu" class="panel">
+    <h2>The menu</h2>
+    <p class="sub">Prices are per portion in KES. Tap Add to build your order, then open the basket.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="grid" id="menuGrid" aria-live="polite"><p class="muted">Loading menu…</p></div>
+    <div id="gallery" class="gallery" hidden></div>
+  </section>
+
+  <section id="book" class="panel">
+    <h2>Book an event</h2>
+    <p class="sub">Send the details. We reply within one working day.</p>
+    <form id="bookForm" novalidate>
+      <label>Name<input name="name" required autocomplete="name"><small data-err="name"></small></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"><small data-err="email"></small></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Event type
+        <select name="event_type"><option>Wedding</option><option>Corporate</option><option>Birthday</option><option>Private dinner</option><option>Other</option></select>
+      </label>
+      <label>Date<input name="event_date" type="date" required><small data-err="event_date"></small></label>
+      <label>Guests<input name="guests" type="number" min="1" max="5000" required><small data-err="guests"></small></label>
+      <label class="wide">Anything we should know?<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+      <button class="btn wide" id="sendBtn" type="submit">Send request</button>
+      <p class="status wide" id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Haven's Kitchen. Catering for events of every size.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
